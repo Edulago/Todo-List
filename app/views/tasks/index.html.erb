@@ -1,0 +1,17 @@
+<h1>Lista de Tarefas</h1>
+
+<%= link_to "Nova Tarefa", new_task_path %>
+
+<hr>
+
+<% if @tasks.empty? %>
+  <p>Nenhuma tarefa cadastrada.</p>
+<% else %>
+  <% @tasks.each do |task| %>
+    <div>
+      <h3><%= task[:titulo] %></h3>
+      <p><%= task[:descricao] %></p>
+    </div>
+    <hr>
+  <% end %>
+<% end %>

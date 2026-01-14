@@ -1,0 +1,14 @@
+<h1>Nova Tarefa</h1>
+
+<%= form_with url: tasks_path, method: :post do |f| %>
+  
+  <label>Título:</label><br>
+  <%= text_field_tag :titulo, "", required: true %><br><br>
+  
+  <label>Descrição:</label><br>
+  <%= text_area_tag :descricao, "", rows: 5, required: true %><br><br>
+  
+  <%= submit_tag "Salvar" %>
+  <%= link_to "Cancelar", tasks_path, data: { turbo: false } %>
+  
+<% end %>
